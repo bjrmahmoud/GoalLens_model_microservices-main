@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processed Video</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background: url('/static/assets/bg1.png') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            max-width: 700px;
+            text-align: center;
+        }
+        h1 {
+            color: #32cd32;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            background-color: #32cd32;
+            border-color: #32cd32;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 25px;
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #28a745;
+            border-color: #28a745;
+            transform: translateY(-2px);
+        }
+        video {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if error %}
+            <h1>Error</h1>
+            <p class="text-danger">{{ error }}</p>
+        {% else %}
+            <h1>{{ message }}</h1>
+            <p class="lead">Processing time: {{ processing_time }}</p>
+            <a href="/" class="btn btn-primary mt-4">Process Another Video</a>
+        {% endif %}
+    </div>
+</body>
+</html>
